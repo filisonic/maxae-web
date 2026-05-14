@@ -1,6 +1,6 @@
 export function ServicesStub() {
   return (
-    <section className="py-20 md:py-28">
+    <section className="st-scrub-panel bg-maxae-tint-lilac/35 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
         <div className="st-reveal max-w-2xl">
           <h2 className="font-heading text-2xl font-semibold tracking-tight text-maxae-text md:text-3xl">
@@ -12,7 +12,7 @@ export function ServicesStub() {
           </p>
         </div>
 
-        <ul className="st-reveal mt-12 grid gap-4 md:grid-cols-2">
+        <ul className="mt-12 grid gap-4 md:grid-cols-2">
           {[
             'Diagnóstico de posicionamiento y narrativa base',
             'Pilares de contenido y guía de voz (esqueleto)',
@@ -22,7 +22,7 @@ export function ServicesStub() {
           ].map((item) => (
             <li
               key={item}
-              className="flex gap-3 border border-maxae-line bg-maxae-surface/30 px-4 py-3 text-left text-sm text-maxae-text md:text-base"
+              className="st-card flex gap-3 border border-maxae-line bg-maxae-surface px-4 py-3 text-left text-sm text-maxae-text shadow-sm md:text-base"
             >
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-maxae-accent" aria-hidden />
               {item}

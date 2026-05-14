@@ -1,6 +1,9 @@
 export function SiteFooter() {
   return (
-    <footer id="contacto" className="border-t border-maxae-line bg-maxae-surface/50 py-20 md:py-24">
+    <footer
+      id="contacto"
+      className="border-t border-maxae-line bg-maxae-tint-coral/25 py-20 md:py-24"
+    >
       <div className="mx-auto max-w-6xl px-5">
         <div className="st-reveal flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl text-left">
@@ -10,7 +13,7 @@ export function SiteFooter() {
               filtro mutuo.
             </p>
             <a
-              className="mt-8 inline-flex min-h-11 items-center justify-center rounded-none bg-maxae-accent px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maxae-accent"
+              className="mt-8 inline-flex min-h-11 items-center justify-center rounded-none bg-maxae-accent px-6 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maxae-accent"
               href="mailto:hola@maxae.es?subject=Solicitud%20de%20llamada%20MaXa%C3%A9"
             >
               Escribir para agendar

@@ -15,7 +15,10 @@ const STEPS = [
 
 export function MethodTeaser() {
   return (
-    <section id="metodo" className="border-b border-maxae-line bg-maxae-surface/40 py-20 md:py-28">
+    <section
+      id="metodo"
+      className="st-scrub-panel border-b border-maxae-line bg-maxae-tint-blue/55 py-20 md:py-28"
+    >
       <div className="mx-auto max-w-6xl px-5">
         <div className="st-reveal max-w-2xl">
           <h2 className="font-heading text-2xl font-semibold tracking-tight text-maxae-text md:text-3xl">
@@ -28,7 +31,10 @@ export function MethodTeaser() {
 
         <ol className="mt-14 grid gap-8 md:grid-cols-3 md:gap-10">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="st-reveal border border-maxae-line bg-maxae-bg/60 p-6 md:p-8">
+            <li
+              key={s.title}
+              className="st-card border border-maxae-line bg-maxae-surface p-6 shadow-sm md:p-8"
+            >
               <span className="font-mono text-xs font-semibold text-maxae-accent">0{i + 1}</span>
               <h3 className="mt-3 font-heading text-lg font-semibold text-maxae-text">{s.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-maxae-muted md:text-base">{s.body}</p>

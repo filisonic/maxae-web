@@ -3,13 +3,17 @@
 @theme {
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --color-maxae-bg: #0d0d0f;
-  --color-maxae-surface: #14161a;
-  --color-maxae-line: #2a2d34;
-  --color-maxae-text: #f4f1ec;
-  --color-maxae-muted: #9a9490;
+  --color-maxae-bg: #faf9f6;
+  --color-maxae-surface: #ffffff;
+  --color-maxae-elevated: #f3f0ea;
+  --color-maxae-line: #e1dcd4;
+  --color-maxae-text: #141210;
+  --color-maxae-muted: #524a43;
   --color-maxae-accent: #ff006e;
-  --color-maxae-accent-dim: #66002c;
+  --color-maxae-accent-dim: #b80052;
+  --color-maxae-tint-blue: #e8f0fc;
+  --color-maxae-tint-lilac: #f0e9fb;
+  --color-maxae-tint-coral: #fdecef;
 }
 
 @layer base {
@@ -25,6 +29,12 @@
 
   body {
     @apply m-0 min-h-svh bg-maxae-bg font-sans text-maxae-text antialiased;
+    background-image:
+      radial-gradient(1200px 700px at 12% -8%, rgb(232 240 252 / 0.85), transparent 58%),
+      radial-gradient(900px 520px at 88% 0%, rgb(240 233 251 / 0.75), transparent 52%),
+      radial-gradient(800px 600px at 50% 100%, rgb(253 236 239 / 0.55), transparent 55%),
+      linear-gradient(180deg, #faf9f6 0%, #f7f5f1 100%);
+    background-attachment: fixed;
   }
 
   #root {
