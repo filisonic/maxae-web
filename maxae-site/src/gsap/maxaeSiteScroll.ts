@@ -2,16 +2,11 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 /**
- * MaXaé scroll choreography (full motion):
- * 1) chapterPinScrub — Pins the hero for ~1.8× viewport scroll while a timeline scrubs
- *    chapter panels (opacity / y / scale, transform-only) and a horizontal “strip” (xPercent).
- * 2) sectionsScrub — One ScrollTrigger + timeline with scrub ~0.65 over the method + services
- *    wrapper (two panels: autoAlpha, y, scale — transform-only).
- * 3) cardStagger — ScrollTrigger.batch on `.st-card` for staggered enter (y + opacity).
- * 4) stReveal — Per-element scroll enters on `.st-reveal` (stronger than previous defaults).
- *
- * prefers-reduced-motion: no pin, no scrub timelines; static layout + short opacity-only reveals.
+ * Hero: pinned distance = `HERO_PIN_VH × viewport` height in px. Lower finishes the clip with less scrolling.
+ * Below: `.glass-details-section`; method + services.
  */
+const HERO_PIN_VH = 0.88
+
 export function setupMaxaeSiteScroll(opts: {
   reduced: boolean
   heroRoot: HTMLElement | null
@@ -22,38 +17,71 @@ export function setupMaxaeSiteScroll(opts: {
 
   if (reduced) {
     setupReducedMotionReveals(contentRoot)
+    requestAnimationFrame(() => ScrollTrigger.refresh())
     return
   }
 
   if (heroRoot) {
-    const stripInner = heroRoot.querySelector<HTMLElement>('.hero-strip-inner')
-    const panels = heroRoot.querySelectorAll<HTMLElement>('.hero-chapter-panel')
+    const video = heroRoot.querySelector<HTMLVideoElement>('video')
+    if (video) {
+      video.pause()
+      video.loop = false
+      video.currentTime = 0
+    }
 
     const chapterTl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: heroRoot,
         start: 'top top',
-        end: '+=185%',
+        end: () => `+=${Math.round(window.innerHeight * HERO_PIN_VH)}`,
         pin: true,
-        scrub: 0.82,
+        scrub: 0.22,
         anticipatePin: 1,
         invalidateOnRefresh: true,
       },
     })
 
-    if (panels.length) {
-      chapterTl.fromTo(
-        panels,
-        { autoAlpha: 0, y: 44, scale: 0.97 },
-        { autoAlpha: 1, y: 0, scale: 1, stagger: 0.12, duration: 0.55 },
-        0,
-      )
-    }
-    if (stripInner) {
-      chapterTl.fromTo(stripInner, { xPercent: 0 }, { xPercent: -42, duration: 0.95 }, 0.05)
-    }
+    chapterTl.to({}, { duration: 1, ease: 'none' }, 0)
+
+    chapterTl.eventCallback('onUpdate', () => {
+      const v = heroRoot.querySelector<HTMLVideoElement>('video')
+      if (!v || !Number.isFinite(v.duration) || v.duration <= 0) return
+      const p = chapterTl.progress()
+      const target = Math.min(Math.max(0, p * (v.duration - 0.04)), v.duration - 0.04)
+      if (Math.abs(v.currentTime - target) > 0.035) v.currentTime = target
+    })
   }
+
+  const glassSection = document.querySelector('.glass-details-section')
+  const stripInner = glassSection?.querySelector('.glass-details-strip-inner')
+  if (glassSection && stripInner) {
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: glassSection,
+        start: 'top 78%',
+        once: true,
+      },
+      defaults: { ease: 'power2.out' },
+    }).fromTo(stripInner, { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.52 }, 0)
+  }
+
+  ScrollTrigger.batch('.glass-details-card', {
+    interval: 0.08,
+    batchMax: 6,
+    once: true,
+    start: 'top 86%',
+    onEnter: (batch) => {
+      gsap.from(batch, {
+        autoAlpha: 0,
+        y: 28,
+        duration: 0.55,
+        stagger: 0.1,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      })
+    },
+  })
 
   if (scrubWrap) {
     const panels = scrubWrap.querySelectorAll<HTMLElement>('.st-scrub-panel')
@@ -62,24 +90,14 @@ export function setupMaxaeSiteScroll(opts: {
         .timeline({
           scrollTrigger: {
             trigger: scrubWrap,
-            start: 'top 72%',
-            end: 'bottom 36%',
-            scrub: 0.68,
+            start: 'top 76%',
+            end: 'bottom 40%',
+            scrub: 0.65,
             invalidateOnRefresh: true,
           },
         })
-        .fromTo(
-          panels[0],
-          { autoAlpha: 0.4, y: 48, scale: 0.982 },
-          { autoAlpha: 1, y: 0, scale: 1, duration: 1, ease: 'none' },
-          0,
-        )
-        .fromTo(
-          panels[1],
-          { autoAlpha: 0.35, y: 56, scale: 0.978 },
-          { autoAlpha: 1, y: 0, scale: 1, duration: 1, ease: 'none' },
-          0.28,
-        )
+        .fromTo(panels[0], { y: 40 }, { y: 0, duration: 1, ease: 'none' }, 0)
+        .fromTo(panels[1], { y: 48 }, { y: 0, duration: 1, ease: 'none' }, 0.18)
     }
   }
 
@@ -114,6 +132,8 @@ export function setupMaxaeSiteScroll(opts: {
       },
     })
   })
+
+  requestAnimationFrame(() => ScrollTrigger.refresh())
 }
 
 function setupReducedMotionReveals(contentRoot: HTMLElement | null): void {

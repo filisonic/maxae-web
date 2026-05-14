@@ -130,8 +130,7 @@ This Cursor workspace **does not** currently contain an application codebase for
 
 ## 9. Optional research workflow (tools)
 
-- **Mobbin MCP (install):** [https://mobbin.com/mcp#install](https://mobbin.com/mcp#install) — use to **sample** mobile patterns for booking flows, pricing clarity, and FAQ layouts from production apps (reference only, not copy).
-- **awesome-design-md:** [https://github.com/VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) — curated design references / markdown-oriented design resources for **IA and component** inspiration when paired with your own brand rules.
+- **Pattern research (local):** `reference/awesome-design-md` — same upstream as [awesome-design-md](https://github.com/VoltAgent/awesome-design-md); skim `DESIGN.md` files for tokens/layout/IA (see `docs/DESIGN_REFERENCE.md`). Prefer this over Mobbin for subscription-free reference.
 
 ---
 

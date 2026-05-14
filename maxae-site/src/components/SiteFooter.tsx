@@ -2,18 +2,20 @@ export function SiteFooter() {
   return (
     <footer
       id="contacto"
-      className="border-t border-maxae-line bg-maxae-tint-coral/25 py-20 md:py-24"
+      className="border-t border-maxae-line bg-maxae-tint-coral py-24 md:py-28"
     >
-      <div className="mx-auto max-w-6xl px-5">
+      <div className="mx-auto max-w-6xl px-5 md:px-6">
         <div className="st-reveal flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl text-left">
-            <h2 className="font-heading text-2xl font-semibold text-maxae-text md:text-3xl">Hablemos con claridad</h2>
-            <p className="mt-4 text-maxae-muted md:text-lg">
+            <h2 className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] font-bold tracking-[-0.04em] text-maxae-text">
+              Hablemos con claridad
+            </h2>
+            <p className="mt-5 text-[1.03rem] leading-relaxed tracking-[-0.01em] text-maxae-muted md:text-lg md:leading-relaxed">
               Una llamada corta para ver encaje, expectativas y entregables. Sin presión de cierre en caliente —
               filtro mutuo.
             </p>
             <a
-              className="mt-8 inline-flex min-h-11 items-center justify-center rounded-none bg-maxae-accent px-6 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maxae-accent"
+              className="mt-8 inline-flex min-h-11 items-center justify-center rounded-md bg-maxae-accent px-6 text-sm font-semibold text-white shadow-[0_8px_24px_-12px_rgb(255_0_110_/_.45)] transition-opacity hover:opacity-92 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maxae-accent-dim"
               href="mailto:hola@maxae.es?subject=Solicitud%20de%20llamada%20MaXa%C3%A9"
             >
               Escribir para agendar

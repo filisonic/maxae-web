@@ -33,4 +33,4 @@ No subas secretos (`.env`, tokens). El proyecto no requiere variables de entorno
 
 ## Brief de diseño
 
-Ver `docs/MAXAE_REDESIGN_BRIEF.md` para IA, tono trust-forward, uso del acento `#FF006E` y papel del metraje / Vaexh como mnemónico.
+Ver `docs/MAXAE_REDESIGN_BRIEF.md` para IA, tono trust-forward, uso del acento `#FF006E` y papel del metraje / Vaexh como mnemónico. Para patrones y `DESIGN.md` de referencia sin Mobbin, usa el submódulo en `reference/awesome-design-md` y `docs/DESIGN_REFERENCE.md`.
